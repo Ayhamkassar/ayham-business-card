@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayham Kassar Business Card</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+<style>
+
+:root{
+    --bg:#0d0d11;
+    --card:#16161c;
+    --red:#e50914;
+    --text:#ffffff;
+    --muted:#a8a8b3;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top right,
+    rgba(229,9,20,.18),
+    transparent 35%),
+    var(--bg);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* ========================= */
+/* SCREEN FLIP VERSION */
+/* ========================= */
+
+.flip-container{
+    width:1000px;
+    height:620px;
+    perspective:1800px;
+}
+
+.flip-card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:1s;
+}
+
+.flip-container:hover .flip-card{
+    transform:rotateY(180deg);
+}
+
+.side{
+    position:absolute;
+    inset:0;
+    border-radius:28px;
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.08);
+    backface-visibility:hidden;
+    overflow:hidden;
+    box-shadow:0 35px 80px rgba(0,0,0,.6);
+}
+
+.side::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    right:-180px;
+    top:-180px;
+    background:
+    radial-gradient(circle,
+    rgba(229,9,20,.25),
+    transparent 70%);
+}
+.side::after{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
+    background-size:30px 30px;
+
+    pointer-events:none;
+}
+/* FRONT */
+.logo{
+    width:90px;
+    height:90px;
+
+    border:2px solid var(--red);
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:32px;
+    font-weight:900;
+
+    color:white;
+
+    background:rgba(229,9,20,.08);
+
+    box-shadow:
+    0 0 25px rgba(229,9,20,.25);
+
+    margin-bottom:30px;
+}
+.front{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:70px;
+    
+}
+
+.left{
+    z-index:2;
+}
+
+.name{
+    font-size:58px;
+    font-weight:900;
+    color:white;
+    line-height:1;
+}
+
+.role{
+    margin-top:12px;
+    color:var(--red);
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:15px;
+}
+
+.contact{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.contact div{
+    color:#ddd;
+    font-size:15px;
+}
+.circuit{
+    position:absolute;
+    opacity:.18;
+    z-index:0;
+}
+
+.contact span{
+    color:var(--red);
+    font-weight:700;
+}
+
+.qr-box{
+    text-align:center;
+    z-index:2;
+}
+
+.qr-box img{
+    width:250px;
+    height:250px;
+    border-radius:20px;
+    background:white;
+    padding:12px;
+    box-shadow:0 0 35px rgba(229,9,20,.25);
+}
+
+.qr-box p{
+    margin-top:12px;
+    color:#bbb;
+    font-size:14px;
+}
+
+/* BACK */
+
+.back{
+    transform:rotateY(180deg);
+    padding:45px;
+}
+
+.skills-title{
+    color:white;
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.skill-card{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;
+    padding:16px;
+    transition:.3s;
+}
+.skill-card:hover{
+    transform:translateY(-3px);
+
+    border-color:rgba(229,9,20,.25);
+
+    box-shadow:
+    0 0 25px rgba(229,9,20,.12);
+}
+
+.skill-card h3{
+    color:var(--red);
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.tech{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.tech span{
+    background:#212129;
+    color:#ddd;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:12px;
+}
+.highlights{
+    margin-top:25px;
+}
+
+.highlight-title{
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+.code-bg{
+    position:absolute;
+
+    right:30px;
+    bottom:20px;
+
+    font-family:Consolas, monospace;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    color:rgba(255,255,255,.05);
+
+    z-index:0;
+
+    white-space:pre;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.tag{
+    background:rgba(229,9,20,.08);
+    border:1px solid rgba(229,9,20,.25);
+    color:#E50914;
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.tag:hover{
+    background:rgba(229,9,20,.15);
+    transform:translateY(-2px);
+}
+/* ========================= */
+/* PRINT VERSION */
+/* ========================= */
+
+.print-area{
+    display:none;
+}
+
+@media print{
+
+    body{
+        background:white;
+        padding:0;
+    }
+
+    .flip-container{
+        display:none;
+    }
+
+    .print-area{
+        display:flex;
+        gap:10mm;
+        padding:10mm;
+    }
+
+    .print-card{
+        width:85mm;
+        height:55mm;
+        border:1px solid #ddd;
+        border-radius:4mm;
+        overflow:hidden;
+        background:white;
+    }
+    
+}
+
+</style>
+</head>
+<body>
+
+<!-- SCREEN VERSION -->
+
+<div class="flip-container">
+
+    <div class="flip-card">
+
+        <!-- FRONT -->
+
+        <div class="side front">
+
+            <div class="left">
+                <svg class="circuit"
+                    style="top:40px;right:40px"
+                    width="220"
+                    height="220">
+                    <path
+                    d="M20 20 H150 V90 H210"
+                    stroke="#E50914"
+                    stroke-width="2"
+                    fill="none"/>
+                    <circle cx="20" cy="20" r="4" fill="#E50914"/>
+                    <circle cx="150" cy="90" r="4" fill="#E50914"/>
+                    <circle cx="210" cy="90" r="4" fill="#E50914"/>
+                </svg>
+                <div class="logo">
+                AK
+                </div>
+                <div class="name">
+                    AYHAM<br>KASSAR
+                </div>
+
+                <div class="role">
+                    FULL-STACK & MOBILE DEVELOPER
+                </div>
+
+                <div class="subtitle">
+                    ASP.NET • React • Laravel • React Native
+                </div>
+
+                <div class="contact">
+
+                    <div>
+                        <span>📞</span>
+                        +963 981 834 818
+                    </div>
+
+                    <div>
+                        <span>✉</span>
+                        kassaraeham067@gmail.com
+                    </div>
+
+                    <div>
+                        <span>🌐</span>
+                        github.com/Ayhamkassar
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="qr-box">
+
+                <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://github.com/Ayhamkassar">
+
+                <p>Scan Portfolio</p>
+
+            </div>
+            <div class="code-bg">
+            const developer = {
+                name: "Ayham",
+                backend: [".NET","Laravel"],
+                frontend: ["React"],
+                mobile: "React Native"
+            };
+            </div>
+        </div>
+
+        <!-- BACK -->
+
+        <div class="side back">
+
+            <div class="skills-title">
+                Technical Skills
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <h3>🚀 Backend</h3>
+                    <div class="tech">
+                        <span>.NET</span>
+                        <span>ASP.NET Core</span>
+                        <span>Web API</span>
+                        <span>EF Core</span>
+                        <span>Laravel</span>
+                        <span>Node.js</span>
+                        <span>PHP</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🎨 Frontend</h3>
+                    <div class="tech">
+                        <span>React.js</span>
+                        <span>JavaScript</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Tailwind</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>📱 Mobile</h3>
+                    <div class="tech">
+                        <span>React Native</span>
+                        <span>Flutter</span>
+                        <span>Android Studio</span>
+                        <span>Expo</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🗄 Database</h3>
+                    <div class="tech">
+                        <span>SQL Server</span>
+                        <span>MySQL</span>
+                        <span>MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🖥 Desktop</h3>
+                    <div class="tech">
+                        <span>WinForms</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🛠 Tools</h3>
+                    <div class="tech">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>VS 2022</span>
+                        <span>VS Code</span>
+                        <span>Postman</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="highlights">
+
+    <div class="highlight-title">
+        Professional Highlights
+    </div>
+
+    <div class="tags">
+
+        <span class="tag">REST APIs</span>
+        <span class="tag">Authentication</span>
+        <span class="tag">Authorization</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Clean Code</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Database Design</span>
+        <span class="tag">CRUD Operations</span>
+        <span class="tag">Git Workflow</span>
+        <span class="tag">UI Integration</span>
+        <span class="tag">API Integration</span>
+        <span class="tag">JSON & REST</span>
+        <span class="tag">MVC Architecture</span>
+        <span class="tag">Entity Framework</span>
+        <span class="tag">SQL Querying</span>
+        <span class="tag">Mobile Apps</span>
+
+    </div>
+
+</div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PRINT VERSION -->
+
+<div class="print-area">
+
+    <div class="print-card"></div>
+
+    <div class="print-card"></div>
+
+</div>
+
+</body>
+</html>
